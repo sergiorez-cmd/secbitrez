@@ -60,6 +60,12 @@ Para garantir que tudo funcione rápido no Debian 13, use o próprio Docker para
 ```bash
 sudo docker exec -it ollama ollama run llama3.2:1b
 ```
+```bash
+sudo docker exec -it ollama ollama run llama3.2:3b
+```
+```bash
+sudo docker exec -it ollama ollama run gemma3:4b
+```
 Assim que o download terminar e abrir o chat no terminal, você pode digitar /exit para sair.
 
 4. Acessar a interface gráfica
