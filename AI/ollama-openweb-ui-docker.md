@@ -139,8 +139,7 @@ sudo systemctl restart docker
 
 Agora, modifique o arquivo que criamos anteriormente para injetar o suporte a hardware (deploy) na imagem do Ollama: 
 
-yaml
-```text
+```yaml
 services:
   ollama:
     image: ollama/ollama:latest
