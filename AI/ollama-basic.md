@@ -39,7 +39,10 @@ A plataforma possui um registro centralizado semelhante ao Docker Hub. Através 
 
 * `ollama run <modelo>` (Baixa e inicia o modelo interativamente no terminal).
 * `ollama pull <modelo>` (Faz o download do modelo em segundo plano).
+* `ollama ls <modelo>` (Lista os modelos do armazenamento local).
 * `ollama rm <modelo>` (Remove o modelo do armazenamento local).
+* `ollama ps <modelo>` (Lista o modelo executando local).
+* `ollama stop <modelo>` (Finaliza o modelo local).
 
 ---
 
@@ -50,3 +53,5 @@ A plataforma possui um registro centralizado semelhante ao Docker Hub. Através 
 * **Operação Offline:** Funciona perfeitamente sem qualquer conexão com a internet após o download inicial do modelo.
 
 https://ollama.com
+
+https://docs.ollama.com/cli
