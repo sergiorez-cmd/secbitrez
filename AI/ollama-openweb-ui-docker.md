@@ -159,7 +159,7 @@ services:
               capabilities: [gpu]
 
   open-webui:
-    image: ghcr.io/open-webui/open-webui:main
+    image: openwebui/open-webui:latest
     container_name: open-webui
     volumes:
       - open_webui_data:/app/backend/data
