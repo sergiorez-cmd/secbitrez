@@ -56,7 +56,7 @@ sudo docker compose up -d
 
 3. Baixar um modelo leve para testar
 
-Para garantir que tudo funcione rápido no Debian 13, use o próprio Docker para mandar o Ollama baixar o modelo Llama 3.2 (que é leve e excelente para testes):
+Para garantir que tudo funcione rápido no Debian 13, use o próprio Docker para mandar o Ollama baixar o modelo llama 3.2:1b (que é leve e excelente para testes):
 ```bash
 sudo docker exec -it ollama ollama run llama3.2:1b
 ```
