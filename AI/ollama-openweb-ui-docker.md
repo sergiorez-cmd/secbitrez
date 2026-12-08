@@ -83,8 +83,19 @@ http://localhost:3000
 ```
 Crie sua conta de administrador (os dados ficam salvos localmente na sua máquina) e o modelo llama3.2 já estará disponível no topo da tela para seleção.
 
+### Configure o RAG na interface Open-WEBUI
 
-O que você precisa saber sobre os dados
+1. Acesse http://localhost:3000 no seu navegador e crie sua conta local (o primeiro usuário vira administrador).
+   
+3. Vá no ícone do seu perfil (canto inferior esquerdo) `> Painel de Administração (Admin Panel) > Configurações (Settings) > Documentos (Documents)`.
+   
+5. Em Embedding Model Engine, mude para Ollama e selecione o modelo nomic-embed-text. Clique em Salvar.
+   
+7. Vá em Workspace (menu lateral) `> Knowledge (Conhecimento)`, clique em + para criar sua base e faça o upload dos seus PDFs/documentos.
+   
+9. No chat principal, digite `#` para selecionar a base criada e fazer perguntas sobre seus arquivos.
+
+### O que você precisa saber sobre os dados
 
 • **Persistência:** Os volumes ollama_data e open-webui_data garantem que seus modelos baixados, histórico de chats e documentos indexados não sejam perdidos se você reiniciar ou atualizar os containers.
 
@@ -207,9 +218,9 @@ Próximo Passo Recomendado
 
 Visto que você possui uma GPU, você não precisa ficar preso apenas a modelos super leves. Você já pode baixar modelos muito mais robustos diretamente na interface Web ou pelo terminal: 
 
-• **Llama 3.1 (8B):** docker exec -it ollama ollama run llama3.1 (Excelente para tarefas gerais e programação).
+• **llama 3.1 (8B):** docker exec -it ollama ollama run llama3.1 (Excelente para tarefas gerais e programação).
 
-• **Mistral (7B):** docker exec -it ollama ollama run mistral (Ótimo raciocínio técnico).
+• **mistral (7B):** docker exec -it ollama ollama run mistral (Ótimo raciocínio técnico).
 
 
 
