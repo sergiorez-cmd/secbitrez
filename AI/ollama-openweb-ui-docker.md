@@ -77,7 +77,7 @@ Assim que o download terminar e abrir o chat no terminal, você pode digitar /ex
 
 Baixar o modelo de embedding para o RAG (ex: nomic-embed-text)
 ```bash
-docker exec -it ollama ollama pull nomic-embed-text
+sudo docker exec -it ollama ollama pull nomic-embed-text
 ```
 4. Acessar a interface gráfica
 
