@@ -89,9 +89,9 @@ Crie sua conta de administrador (os dados ficam salvos localmente na sua máquin
    
 3. Vá no ícone do seu perfil (canto inferior esquerdo) `> Painel de Administração (Admin Panel) > Configurações (Settings) > Documentos (Documents)`.
    
-5. Em Embedding Model Engine, mude para Ollama e selecione o modelo nomic-embed-text. Clique em Salvar.
+5. Em `Embedding Model Engine`, mude para `Ollama` e selecione o modelo `nomic-embed-text`. Clique em Salvar.
    
-7. Vá em Workspace (menu lateral) `> Knowledge (Conhecimento)`, clique em + para criar sua base e faça o upload dos seus PDFs/documentos.
+7. Vá em `Workspace (menu lateral) > Knowledge (Conhecimento)`, clique em `+` para criar sua base e faça o upload dos seus PDFs/documentos.
    
 9. No chat principal, digite `#` para selecionar a base criada e fazer perguntas sobre seus arquivos.
 
