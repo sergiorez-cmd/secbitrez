@@ -87,6 +87,7 @@ Crie sua conta de administrador (os dados ficam salvos localmente na sua máquin
 O que você precisa saber sobre os dados
 
 • **Persistência:** Os volumes ollama_data e open-webui_data garantem que seus modelos baixados, histórico de chats e documentos indexados não sejam perdidos se você reiniciar ou atualizar os containers.
+
 • **Desempenho:** Se você estiver rodando apenas na CPU (sem descomentar a seção da GPU), prefira modelos mais leves (como llama3.2:3b ou gemma2:2b) para evitar lentidão nas respostas.
 
 ### Gerenciar containers 
