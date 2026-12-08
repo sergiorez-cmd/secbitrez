@@ -75,6 +75,10 @@ sudo docker exec -it ollama ollama run gemma3:4b
 ```
 Assim que o download terminar e abrir o chat no terminal, você pode digitar /exit para sair.
 
+Baixar o modelo de embedding para o RAG (ex: nomic-embed-text)
+```bash
+docker exec -it ollama ollama pull nomic-embed-text
+```
 4. Acessar a interface gráfica
 
 Abra o navegador no seu Debian (ou em qualquer máquina da mesma rede local usando o IP do servidor) e acesse:
