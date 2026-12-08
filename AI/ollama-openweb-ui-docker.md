@@ -64,6 +64,9 @@ sudo docker exec -it ollama ollama run llama3.2:1b
 sudo docker exec -it ollama ollama run llama3.2:3b
 ```
 ```bash
+sudo docker exec -it ollama ollama run gemma2:2b
+```
+```bash
 sudo docker exec -it ollama ollama run gemma3:4b
 ```
 Assim que o download terminar e abrir o chat no terminal, você pode digitar /exit para sair.
@@ -75,6 +78,12 @@ Abra o navegador no seu Debian (ou em qualquer máquina da mesma rede local usan
 http://localhost:3000
 ```
 Crie sua conta de administrador (os dados ficam salvos localmente na sua máquina) e o modelo llama3.2 já estará disponível no topo da tela para seleção.
+
+
+O que você precisa saber sobre os dados
+
+• **Persistência:** Os volumes ollama_data e open-webui_data garantem que seus modelos baixados, histórico de chats e documentos indexados não sejam perdidos se você reiniciar ou atualizar os containers.
+• **Desempenho:** Se você estiver rodando apenas na CPU (sem descomentar a seção da GPU), prefira modelos mais leves (como llama3.2:3b ou gemma2:2b) para evitar lentidão nas respostas.
 
 ### Gerenciar containers 
 
