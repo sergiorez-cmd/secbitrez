@@ -37,7 +37,7 @@ Arquivo Sudoers para configuração de privilégios administrativos
 ```
 Editar arquivo Sudoers
 ```bash
-visudo -f /etc/sudoers
+visudo -cf /etc/sudoers
 ```
 Adicionar um grupo específico para fins administrativos
 ```text
