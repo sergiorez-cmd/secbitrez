@@ -336,3 +336,9 @@ Targets, energia e diagnóstico
 • `systemd-analyze / systemd-analyze blame` — tempo total de boot e o que mais demorou para subir.
 
 • `systemctl list-timers --all` — confere timers agendados (alternativa nativa ao cron).
+
+## 11° Controles de acesso para as aplicações, processos e arquivos
+
+https://www.redhat.com/pt-br/topics/linux/what-is-selinux
+
+https://ubuntu.com/server/docs/how-to/security/apparmor
