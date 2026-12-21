@@ -339,6 +339,73 @@ Targets, energia e diagnóstico
 
 ## 11° Controles de acesso para as aplicações, processos e arquivos
 
+**SELinux**
+
+O SELinux (Security-Enhanced Linux) é um módulo de segurança integrado ao kernel do Linux que aplica controle de acesso mandatório (MAC) por meio de rótulos e políticas de "negação padrão". Na prática, ele limita o que processos, usuários e aplicativos podem fazer — mesmo que algo rode como root — indo além das permissões tradicionais (chmod / DAC).
+
+
+Como ele funciona na prática
+
+**• Rótulos (contextos de segurança):** Arquivos, portas, processos e soquetes recebem rótulos (vistos com ls -Z), geralmente no formato usuário:função:tipo:nível.
+
+**• Políticas:** Regras definem quais tipos podem acessar quais alvos e com quais permissões (ex.: permitir que o servidor web leia apenas arquivos marcados para conteúdo HTTP).
+
+**• Onde aparece:** É padrão em distribuições da família Red Hat (RHEL, Fedora, Rocky/Alma) e no Android (onde ajuda a isolar sandboxes de apps e usuários).
+
+
+Modos de operação:
+
+**• Enforcing:** Bloqueia violações e registra logs (padrão recomendado em produção).
+
+**• Permissive:** Não bloqueia, apenas registra negações (ótimo para diagnóstico).
+
+**• Disabled:** Desligado (evite em ambientes que exigem reforço de segurança).
+
+Comandos essenciais
+
+• `getenforce / sestatus` — conferem o modo atual e o status geral.
+
+• `setenforce 0 / setenforce 1` — alternam temporariamente entre permissive e enforcing.
+
+• `restorecon -R <caminho>` — reaplica os rótulos padrão de arquivos/diretórios.
+
+• `ausearch -m AVC` — busca negações registradas nos logs de auditoria.
+
+• `semanage / setsebool` — ajustam políticas, portas e booleanos (em distribuições que usam esses utilitários).
+
+Para configuração permanente em servidores Linux, o arquivo principal costuma ser `/etc/selinux/config` (e, ao reativar algo que estava desativado, vale usar o modo permissive e refazer rótulos antes de voltar ao enforcing para evitar falhas de boot). 
+
 https://www.redhat.com/pt-br/topics/linux/what-is-selinux
+
+**AppArmor**
+
+O AppArmor é um módulo de segurança do kernel Linux que aplica controle de acesso obrigatório (MAC) por meio de perfis associados a programas, limitando o que cada aplicação pode ler, escrever, executar ou acessar na rede.
+Ele funciona como uma camada extra além das permissões tradicionais do Unix (DAC) e é comum em distribuições como Ubuntu, Debian e SUSE (além de ser usado em isolamento de contêineres, como no Docker).
+
+Como funciona na prática
+
+**• Perfis em texto:** ficam em `/etc/apparmor.d/` e definem caminhos, capacidades, sockets e IPC permitidos.
+
+**• Modos principais:**
+
+    • Enforce: bloqueia ações fora do perfil.
+   
+    • Complain: registra violações sem bloquear (ótimo para testar ou criar regras).
+  
+**• Baseado em caminhos:** ao contrário do SELinux (focado em rótulos/inodes), o AppArmor amarra regras principalmente a caminhos de arquivos, o que costuma facilitar a leitura inicial.
+
+Comandos do dia a dia
+
+• Ver status e perfis carregados: `sudo apparmor_status` (ou `sudo aa-status`)
+
+• Colocar um perfil em modo de registro: `sudo aa-complain /caminho/do/binario`
+
+• Ativar bloqueio: `sudo aa-enforce /caminho/do/binario`
+
+• Recarregar um perfil após editar: `sudo apparmor_parser -r /etc/apparmor.d/nome.do.perfil`
+
+• Acompanhar bloqueios nos logs: `sudo journalctl -fx -k --grep=apparmor`
+
+https://debian-handbook.info/browse/pt-BR/stable/sect.apparmor.html
 
 https://ubuntu.com/server/docs/how-to/security/apparmor
