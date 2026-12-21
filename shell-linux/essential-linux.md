@@ -339,7 +339,7 @@ Targets, energia e diagnóstico
 
 ## 11° Controles de acesso para as aplicações, processos e arquivos
 
-**SELinux**
+**SELinux (Red Hat/Rocky)**
 
 O SELinux (Security-Enhanced Linux) é um módulo de segurança integrado ao kernel do Linux que aplica controle de acesso mandatório (MAC) por meio de rótulos e políticas de "negação padrão". Na prática, ele limita o que processos, usuários e aplicativos podem fazer — mesmo que algo rode como root — indo além das permissões tradicionais (chmod / DAC).
 
@@ -349,8 +349,6 @@ Como ele funciona na prática
 **• Rótulos (contextos de segurança):** Arquivos, portas, processos e soquetes recebem rótulos (vistos com ls -Z), geralmente no formato usuário:função:tipo:nível.
 
 **• Políticas:** Regras definem quais tipos podem acessar quais alvos e com quais permissões (ex.: permitir que o servidor web leia apenas arquivos marcados para conteúdo HTTP).
-
-**• Onde aparece:** É padrão em distribuições da família Red Hat (RHEL, Fedora, Rocky/Alma) e no Android (onde ajuda a isolar sandboxes de apps e usuários).
 
 
 Modos de operação:
@@ -377,10 +375,12 @@ Para configuração permanente em servidores Linux, o arquivo principal costuma 
 
 https://www.redhat.com/pt-br/topics/linux/what-is-selinux
 
-**AppArmor**
+
+**AppArmor (Debian/Ubuntu)**
 
 O AppArmor é um módulo de segurança do kernel Linux que aplica controle de acesso obrigatório (MAC) por meio de perfis associados a programas, limitando o que cada aplicação pode ler, escrever, executar ou acessar na rede.
 Ele funciona como uma camada extra além das permissões tradicionais do Unix (DAC) e é comum em distribuições como Ubuntu, Debian e SUSE (além de ser usado em isolamento de contêineres, como no Docker).
+
 
 Como funciona na prática
 
@@ -393,6 +393,7 @@ Como funciona na prática
     • Complain: registra violações sem bloquear (ótimo para testar ou criar regras).
   
 **• Baseado em caminhos:** ao contrário do SELinux (focado em rótulos/inodes), o AppArmor amarra regras principalmente a caminhos de arquivos, o que costuma facilitar a leitura inicial.
+
 
 Comandos do dia a dia
 
