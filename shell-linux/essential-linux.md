@@ -268,3 +268,48 @@ sudo systemctl enable --now cockpit.socket
 sudo systemctl start cockpit
 ```
 https://cockpit-project.org/running
+
+## 10° Gerenciar serviços (systemctl)
+
+Os comandos centrais do systemd giram em torno de systemctl (serviços, unidades e targets), journalctl (logs) e systemd-analyze (diagnóstico de boot).
+
+• `sudo systemctl start <servico>` — inicia o serviço agora.
+• `sudo systemctl stop <servico>` — para o serviço.
+• `sudo systemctl restart <servico>` — reinicia o serviço.
+• `sudo systemctl reload <servico>` — recarrega a configuração sem derrubar conexões (quando suportado).
+• `sudo systemctl reload-or-restart <servico>` — recarrega se possível; senão, reinicia.
+• `systemctl status <servico>` — mostra estado atual, PID e últimas linhas de log.
+
+Boot e bloqueio de units
+
+• `sudo systemctl enable <servico>` — ativa no boot.
+• `sudo systemctl enable --now <servico>` — ativa no boot e já inicia.
+• `sudo systemctl disable <servico>` — remove do boot.
+• `sudo systemctl mask <servico>` — bloqueia completamente qualquer início (manual ou automático).
+• `sudo systemctl unmask <servico>` — remove o bloqueio.
+• `sudo systemctl daemon-reload` — relê arquivos de unit após criar ou editar .service/.timer.
+
+Inspeção e falhas
+
+• `systemctl list-units --type=service` — lista serviços ativos.
+• `systemctl list-units --type=service --all` — lista ativos e inativos.
+• `systemctl --state=failed` — mostra units que falharam.
+• `systemctl list-unit-files` — lista arquivos de unit e seus estados (enabled, disabled, masked).
+• `systemctl cat <servico>` — exibe o conteúdo efetivo da unit (incluindo overrides).
+• `systemctl edit <servico>` — cria um drop-in override sem mexer no arquivo original do pacote.
+
+Logs (journalctl)
+
+• `journalctl -u <servico>` — logs de um serviço específico.
+• `journalctl -u <servico> -f` — acompanha logs em tempo real.
+• `journalctl -u <servico> --since "1 hour ago"` — filtra por janela de tempo.
+• `journalctl -b` — logs do boot atual.
+• `journalctl -p err -xb` — erros relevantes do boot atual com explicação (quando disponível).
+
+Targets, energia e diagnóstico
+
+• `systemctl get-default / sudo systemctl set-default multi-user.target` — consulta ou altera o alvo padrão de boot.
+• `sudo systemctl isolate rescue.target` — troca para modo de manutenção/resgate.
+• `sudo systemctl reboot / sudo systemctl poweroff` — reinicia ou desliga via systemd.
+• `systemd-analyze / systemd-analyze blame` — tempo total de boot e o que mais demorou para subir.
+• `systemctl list-timers --all` — confere timers agendados (alternativa nativa ao cron).
