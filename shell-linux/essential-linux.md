@@ -339,6 +339,8 @@ Targets, energia e diagnóstico
 
 ## 11° Controles de acesso para as aplicações, processos e arquivos
 
+---
+
 **SELinux (Red Hat/Rocky)**
 
 O SELinux (Security-Enhanced Linux) é um módulo de segurança integrado ao kernel do Linux que aplica controle de acesso mandatório (MAC) por meio de rótulos e políticas de "negação padrão". Na prática, ele limita o que processos, usuários e aplicativos podem fazer — mesmo que algo rode como root — indo além das permissões tradicionais (chmod / DAC).
@@ -375,6 +377,7 @@ Para configuração permanente em servidores Linux, o arquivo principal costuma 
 
 https://www.redhat.com/pt-br/topics/linux/what-is-selinux
 
+---
 
 **AppArmor (Debian/Ubuntu)**
 
