@@ -45,7 +45,7 @@ Adicionar um grupo específico para fins administrativos
 ```
 Verificar usuários do grupo Sudoers
 ```bash
-grep ‘sudo’ /etc/group
+grep sudo /etc/group
 ```
 ```bash
 getent group wheel
