@@ -416,11 +416,11 @@ Como funciona na prática
 
 **• Perfis em texto:** ficam em `/etc/apparmor.d/` e definem caminhos, capacidades, sockets e IPC permitidos.
 
-**• Modos principais:**
+Modos principais:
 
-    • Enforce: bloqueia ações fora do perfil.
+**• Enforce:** bloqueia ações fora do perfil.
    
-    • Complain: registra violações sem bloquear (ótimo para testar ou criar regras).
+**• Complain:** registra violações sem bloquear (ótimo para testar ou criar regras).
   
 **• Baseado em caminhos:** ao contrário do SELinux (focado em rótulos/inodes), o AppArmor amarra regras principalmente a caminhos de arquivos, o que costuma facilitar a leitura inicial.
 
