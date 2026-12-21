@@ -321,7 +321,7 @@ Logs (journalctl)
 
 • `journalctl -u <servico> --since "1 hour ago"` — filtra por janela de tempo.
 
-• `journalctl -b` — logs do boot atual.
+• `journalctl -b -1` — logs do boot atual.
 
 • `journalctl -p err -xb` — erros relevantes do boot atual com explicação (quando disponível).
 
