@@ -2,6 +2,8 @@
 
 ## 1° Atualizar pacotes do sistema operacional
 
+---
+
 Debian/Ubuntu
 ```bash
 sudo apt update && sudo apt upgrade -y
@@ -19,6 +21,8 @@ dnf install epel-release -y
 ```
 
 ## 2° Usuário administrador (sudoers/sudo su)
+
+---
 
 Debian/Ubuntu
 ```bash
@@ -53,6 +57,8 @@ getent group wheel
 
 ## 3° Verificar firewall do sistema
 
+---
+
 Debian/Ubuntu
 ```bash
 ufw status
@@ -80,6 +86,8 @@ systemctl [enable|disable] firewalld
 ```
 
 ## 4° Configurações de rede (nome de host, endereço IP, gateway, servidores DNS)
+
+---
 
 Debian 12 (Edição Manual)
 ```bash
@@ -149,6 +157,8 @@ DNS2=208.67.220.220
 
 ## 5° Instalar e configurar Fail2Ban para proteção SSH
 
+---
+
 ```bash
 sudo apt install -y fail2ban
 ```
@@ -174,6 +184,7 @@ fail2ban-client status
 
 ## 6° Criar um par de chaves RSA para acesso SSH sem senha
 
+---
 
 RHEL/Rocky/Oracle
 ```bash
@@ -205,6 +216,8 @@ sudo systemctl daemon-reload
 ```
 
 ## 7° Atualizações de segurança automáticas Debian/Ubuntu
+
+---
 
 Debian/Ubuntu
 ```bash
@@ -240,6 +253,8 @@ systemctl status dnf-automatic-install
 
 ## 8° Instalar Htop para monitorar processos e recursos do sistema
 
+---
+
 Debian/Ubuntu
 ```bash
 sudo apt install -y htop
@@ -254,6 +269,8 @@ dnf install -y htop
 ```
 
 ## 9° Habilitar Painel de Gerenciamento Cockpit Debian/Rocky Linux
+
+---
 
 ```bash
 sudo apt install -y cockpit
@@ -271,6 +288,8 @@ https://cockpit-project.org/running
 
 ## 10° Gerenciar serviços (systemctl)
 
+---
+
 Os comandos centrais do systemd giram em torno de systemctl (serviços, unidades e targets), journalctl (logs) e systemd-analyze (diagnóstico de boot).
 
 • `sudo systemctl start <servico>` — inicia o serviço agora.
@@ -284,6 +303,8 @@ Os comandos centrais do systemd giram em torno de systemctl (serviços, unidades
 • `sudo systemctl reload-or-restart <servico>` — recarrega se possível; senão, reinicia.
 
 • `systemctl status <servico>` — mostra estado atual, PID e últimas linhas de log.
+
+---
 
 Boot e bloqueio de units
 
@@ -299,6 +320,8 @@ Boot e bloqueio de units
 
 • `sudo systemctl daemon-reload` — relê arquivos de unit após criar ou editar .service/.timer.
 
+---
+
 Inspeção e falhas
 
 • `systemctl list-units --type=service` — lista serviços ativos.
@@ -313,6 +336,8 @@ Inspeção e falhas
 
 • `systemctl edit <servico>` — cria um drop-in override sem mexer no arquivo original do pacote.
 
+---
+
 Logs (journalctl)
 
 • `journalctl -u <servico>` — logs de um serviço específico.
@@ -324,6 +349,8 @@ Logs (journalctl)
 • `journalctl -b -1` — logs do boot atual.
 
 • `journalctl -p err -xb` — erros relevantes do boot atual com explicação (quando disponível).
+
+---
 
 Targets, energia e diagnóstico
 
