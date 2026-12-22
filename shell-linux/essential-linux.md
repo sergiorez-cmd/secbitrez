@@ -72,6 +72,8 @@ getent group wheel
 
 `curl -I https://nic.br` Consultar servidor web via shell (-I somente cabeçalho de resposta)
 
+`curl -IL https://debian.org` Consultar servidor web via shell (-L segue redirecionamentos de página)
+
 Debian (Edição Manual)
 ```bash
 nano /etc/network/interfaces
