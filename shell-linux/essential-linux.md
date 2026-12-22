@@ -145,17 +145,21 @@ DNS2=208.67.220.220
 ---
 
 Debian/Ubuntu
+Instalar somente Debian
 ```bash
-ufw status
-ufw status verbose
-ufw [enable|disable]
-ufw default deny incoming
-ufw default allow outgoing
-ufw app list
-ufw allow 'OpenSSH'
-ufw allow 22/tcp
-ufw allow 9090/tcp
-ufw reload
+sudo apt install ufw -y
+```
+```bash
+sudo ufw status
+sudo ufw status verbose
+sudo ufw [enable|disable]
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw app list
+sudo ufw allow 'OpenSSH'
+sudo ufw allow 22/tcp
+sudo ufw allow 9090/tcp
+sudo ufw reload
 ```
 RHEL/Rocky/Oracle
 ```bash
