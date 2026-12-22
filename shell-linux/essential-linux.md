@@ -202,7 +202,7 @@ sudo systemctl restart fail2ban
 fail2ban-client status
 ```
 
-## 6° Criar um par de chaves RSA para acesso SSH sem senha
+## 6° Criar um par de chaves SSH ed25519 para acesso sem senha
 
 ---
 
@@ -243,6 +243,32 @@ Opcional
 ```bash
 sudo systemctl daemon-reload
 ```
+
+**Gerenciamento SSH**
+
+Comandos rápidos (systemd / journalctl)
+
+• Ver logs do serviço: `sudo journalctl -u ssh` (ou sshd)
+
+• Acompanhar em tempo real: `sudo journalctl -fu ssh`
+
+• Filtrar por período: `sudo journalctl -u ssh --since today` ou --since "1 hour ago"
+
+Arquivos de log tradicionais
+
+• Debian / Ubuntu: `sudo grep sshd /var/log/auth.log`
+
+• RHEL / Rocky / Alma / CentOS: `sudo grep sshd /var/log/secure`
+
+• Últimas linhas ao vivo: `sudo tail -n 200 -f /var/log/auth.log | grep sshd`
+
+Filtros úteis para investigação
+
+• Tentativas falhas: `sudo journalctl -u ssh | grep -i "Failed password"` (ou grep "Failed" /var/log/auth.log)
+
+• Logins aceitos: `sudo journalctl -u ssh | grep -i "Accepted"`
+
+• Resumo do último acesso por usuário: /var/log/lastlog
 
 ## 7° Atualizações de segurança automáticas Debian/Ubuntu
 
