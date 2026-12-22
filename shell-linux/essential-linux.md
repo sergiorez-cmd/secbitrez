@@ -55,37 +55,7 @@ grep sudo /etc/group
 getent group wheel
 ```
 
-## 3° Verificar firewall do sistema
-
----
-
-Debian/Ubuntu
-```bash
-ufw status
-ufw status verbose
-ufw [enable|disable]
-ufw default deny incoming
-ufw default allow outgoing
-ufw app list
-ufw allow 'OpenSSH'
-ufw allow 22/tcp
-ufw allow 9090/tcp
-ufw reload
-```
-RHEL/Rocky/Oracle
-```bash
-firewall-cmd --state
-firewall-cmd --permanent --list-all
-firewall-cmd --get-services
-firewall-cmd --permanent --add-port=22/tcp
-firewall-cmd --permanent --add-service=ssh
-firewall-cmd --permanent --add-service=cockpit
-firewall-cmd --reload
-systemctl [start|stop] firewalld
-systemctl [enable|disable] firewalld
-```
-
-## 4° Configurações de rede (nome de host, endereço IP, gateway, servidores DNS)
+## 3° Configurações de rede (nome de host, endereço IP, gateway, servidores DNS)
 
 ---
 
@@ -153,6 +123,36 @@ PREFIX=24
 GATEWAY=192.168.3.1
 DNS1=208.67.222.222
 DNS2=208.67.220.220
+```
+
+## 4° Verificar firewall do sistema
+
+---
+
+Debian/Ubuntu
+```bash
+ufw status
+ufw status verbose
+ufw [enable|disable]
+ufw default deny incoming
+ufw default allow outgoing
+ufw app list
+ufw allow 'OpenSSH'
+ufw allow 22/tcp
+ufw allow 9090/tcp
+ufw reload
+```
+RHEL/Rocky/Oracle
+```bash
+firewall-cmd --state
+firewall-cmd --permanent --list-all
+firewall-cmd --get-services
+firewall-cmd --permanent --add-port=22/tcp
+firewall-cmd --permanent --add-service=ssh
+firewall-cmd --permanent --add-service=cockpit
+firewall-cmd --reload
+systemctl [start|stop] firewalld
+systemctl [enable|disable] firewalld
 ```
 
 ## 5° Instalar e configurar Fail2Ban para proteção SSH
