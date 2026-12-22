@@ -152,14 +152,15 @@ sudo apt install ufw -y
 ```bash
 sudo ufw status
 sudo ufw status verbose
-sudo ufw [enable|disable]
+sudo ufw app list
+sudo ufw allow OpenSSH
+sudo ufw allow 2222/tcp
+sudo ufw allow 3000/tcp
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
-sudo ufw app list
-sudo ufw allow 'OpenSSH'
-sudo ufw allow 22/tcp
-sudo ufw allow 9090/tcp
+sudo ufw [enable|disable]
 sudo ufw reload
+sudo ufw show raw
 ```
 RHEL/Rocky/Oracle
 ```bash
