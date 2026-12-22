@@ -201,15 +201,15 @@ fail2ban-client status
 
 ---
 
-RHEL/Rocky/Oracle
+Gerar par de chaves (cliente)
 ```bash
-ssh-keygen
+ssh-keygen -t ed25519
 ```
-Diretório das chaves RSA
+Diretório das chaves
 ```bash
-/home/user_name/.ssh/id_rsa
+/home/user_name/.ssh/id_ed25519
 ```
-Copiar chave RSA para servidor remoto
+Copiar chave para servidor remoto
 ```bash
 ssh-copy-id username@remote_host
 ```
@@ -219,13 +219,22 @@ ssh user_name@remote_IP
 ```
 Desativar autenticação de senhas SSH
 ```bash
-sudo nano /etc/ssh/sshd_config
+sudo nano /etc/ssh/sshd_config.d/01-hardenig.conf
 ```
 Editar linha
 ```text
+PermitRootLogin no
 PasswordAuthentication no
 ```
+Testar sintaxe do arquivo de configuração
+```bash
+sudo sshd -t
+```
 Reiniciar configuração de serviços
+```bash
+sudo systemctl reload ssh
+```
+Opcional
 ```bash
 sudo systemctl daemon-reload
 ```
