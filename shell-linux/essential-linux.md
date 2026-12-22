@@ -58,7 +58,7 @@ getent group wheel
 ## 3° Configurações de rede (nome de host, endereço IP, gateway, servidores DNS)
 
 ---
-**Comandos Básicos de Diagnóstico de redes**
+**Comandos Básicos de Diagnóstico de Redes**
 
 `ip -br a` Listar interfaces e configurações IP
 
@@ -66,13 +66,13 @@ getent group wheel
 
 `ping -c 3 nic.br` Verificar conectividade de Internet
 
-`ss -tulnp` Lista portas de serviços TCP/UDP em modo de escuta
+`ss -tulnp` Listar portas de serviços TCP/UDP em modo de escuta
 
 `dig nic.br` Verificar resolução de DNS
 
 `curl -I https://nic.br` Consultar servidor web via shell (-I somente cabeçalho de resposta)
 
-Debian 12 (Edição Manual)
+Debian (Edição Manual)
 ```bash
 nano /etc/network/interfaces
 ```
@@ -97,7 +97,7 @@ nameserver 149.112.112.112
 ```bash
 hostnamectl set-hostname server1
 ```
-Ubuntu 24 (Edição Manual)
+Ubuntu (Edição Manual)
 ```bash
 vim /etc/netplan/50-cloud-init.yaml
 ```
@@ -121,7 +121,7 @@ netplan try
 netplan apply
 ```
 
-RHEL9/Rocky9/Oracle9
+RHEL/Rocky/Oracle
 ```bash
 nmtui (modo visual)
 ```
